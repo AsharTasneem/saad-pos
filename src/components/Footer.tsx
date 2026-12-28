@@ -31,14 +31,16 @@ export async function Footer() {
   const showContact = Boolean(f.contact && text(f.contact.heading) && (phone || email || addr))
   const legal = list(f.legalLinks).filter((l) => text(l.link?.label))
   const social = list(f.social).map((x) => ({ ...x, href: linkHref(x.link as never) })).filter((x) => x.href && x.platform in glyph)
-  const logo = pic(h.logo)
+  // The footer's own (light) logo, else the header's, else the built-in white mark.
+  const footerLogo = pic(f.logo) ? f.logo : h.logo
+  const logo = pic(footerLogo)
   const copyright = text(f.copyright) ? f.copyright!.replace('{year}', String(year)) : null
   return (
     <footer className="bg-black text-white">
       <div className="wrap flex flex-col gap-10 pb-10 pt-16 lg:block lg:pt-[120px]">
         {/* Phones and tablets: compact brand at the top (the large mark is used on desktop only). */}
         <Link href="/" aria-label={t.homeLink || text(h.logoText) || undefined} className="order-1 w-fit lg:hidden">
-          <Logo text={text(h.logoText) ?? ''} image={h.logo} light />
+          <Logo text={text(h.logoText) ?? ''} image={footerLogo} light />
         </Link>
         {(cols.length > 0 || showContact) && (
           <div className="order-3 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-10">
@@ -67,7 +69,7 @@ export async function Footer() {
           <Link href="/" aria-label={t.homeLink || text(h.logoText) || undefined} className="hidden w-fit lg:block">
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo.url} alt="" className="h-48 w-auto" />
+              <img src={logo.url} alt="" className="h-48 w-auto max-w-full object-contain object-left-bottom" />
             ) : (
               <LogoMark className="size-[192px] text-white" />
             )}

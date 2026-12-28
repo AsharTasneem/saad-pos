@@ -32,7 +32,7 @@ if (!existsSync(source)) stop('content.db was not found.')
 const SKIP = (t) => /^(users|leads)(_|$)/.test(t) || t.startsWith('payload_') || t.startsWith('sqlite_') || t === 'site_settings_device_types'
 /** Fields removed from the CMS that content.db still has. */
 const REMOVED = {
-  devices: ['kind'], _devices_v: ['version_kind'], // now links to device_types, see below
+  devices: ['kind', 'specs_verified'], _devices_v: ['version_kind', 'version_specs_verified'], // now links to device_types, see below
   testimonials: ['title', 'verified'],
   footer_social: ['url'],
   header_nav_items_children: ['description'],

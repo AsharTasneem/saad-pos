@@ -118,7 +118,7 @@ const deviceData: D[] = [
 let order = 1
 for (const [brand, name, kind, summary] of deviceData) {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-  await upsert('devices', slug, { name, brand: brands[brand], kind: types[kind], summary, order: order++, specsVerified: false, ...pub })
+  await upsert('devices', slug, { name, brand: brands[brand], kind: types[kind], summary, order: order++, ...pub })
 }
 
 // ---------- articles ----------

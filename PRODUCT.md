@@ -12,7 +12,7 @@
 
 **Truth rules**
 - Never invent statistics, testimonials, prices, response times or ATM earnings. A testimonial shows as soon as it is picked for a page, so add only real ones.
-- Hardware specs show only when "specs verified" is ticked.
+- Hardware specs show when a device has them. Check them against the manufacturer sheet before adding them.
 - The site never collects card numbers or bank details, and says so.
 - Legal pages and disclosures are drafts until reviewed by a qualified person.
 

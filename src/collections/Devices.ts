@@ -10,7 +10,7 @@ export const Devices: CollectionConfig = {
   slug: 'devices',
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'brand', 'kind', 'specsVerified'],
+    defaultColumns: ['name', 'brand', 'kind'],
     description: 'Every published device gets its own page at /devices/ followed by its slug.',
     livePreview: { url: ({ data }) => previewUrl(data) },
     preview: (doc) => previewUrl(doc),
@@ -37,18 +37,10 @@ export const Devices: CollectionConfig = {
       ],
     },
     {
-      name: 'specsVerified',
-      type: 'checkbox',
-      defaultValue: false,
-      admin: {
-        position: 'sidebar',
-        description: 'Tick only after the specs were checked against the manufacturer sheet. The device page shows them once this is ticked.',
-      },
-    },
-    {
       name: 'specs',
       type: 'array',
       labels: { singular: 'Spec', plural: 'Specs' },
+      admin: { description: 'Shown on the device page. Leave empty to hide the section.' },
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'value', type: 'text', required: true },
@@ -60,7 +52,7 @@ export const Devices: CollectionConfig = {
       label: 'Big numbers',
       labels: { singular: 'Number', plural: 'Numbers' },
       maxRows: 3,
-      admin: { description: 'Up to 3 specs shown very large, for example "8+ hrs" and "Battery life". Shown once "Specs verified" is ticked.' },
+      admin: { description: 'Up to 3 specs shown very large, for example "8+ hrs" and "Battery life". Leave empty to hide the section.' },
       fields: [
         { name: 'value', type: 'text', required: true, maxLength: 10 },
         { name: 'label', type: 'text', required: true },
