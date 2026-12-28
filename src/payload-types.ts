@@ -935,9 +935,8 @@ export interface Device {
       }[]
     | null;
   /**
-   * Tick only after the specs were checked against the manufacturer sheet. The device page shows them once this is ticked.
+   * Shown on the device page. Leave empty to hide the section.
    */
-  specsVerified?: boolean | null;
   specs?:
     | {
         label: string;
@@ -946,7 +945,7 @@ export interface Device {
       }[]
     | null;
   /**
-   * Up to 3 specs shown very large, for example "8+ hrs" and "Battery life". Shown once "Specs verified" is ticked.
+   * Up to 3 specs shown very large, for example "8+ hrs" and "Battery life". Leave empty to hide the section.
    */
   highlights?:
     | {
@@ -1920,7 +1919,6 @@ export interface DevicesSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
-  specsVerified?: T;
   specs?:
     | T
     | {
@@ -2345,6 +2343,10 @@ export interface Header {
  */
 export interface Footer {
   id: number;
+  /**
+   * Optional. A white or light version for the black footer. Leave empty to use the logo from Header.
+   */
+  logo?: (number | null) | Media;
   columns?:
     | {
         heading: string;
@@ -3082,6 +3084,7 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  logo?: T;
   columns?:
     | T
     | {

@@ -9,6 +9,7 @@ export const Footer: GlobalConfig = {
   access: { read: () => true, update: isAuthed },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
+    { name: 'logo', type: 'upload', relationTo: 'media', label: 'Footer logo', admin: { description: 'Optional. A white or light version for the black footer. Leave empty to use the logo from Header.' } },
     {
       name: 'columns',
       type: 'array',

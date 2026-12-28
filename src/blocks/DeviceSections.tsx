@@ -56,9 +56,8 @@ export function DeviceIntroBlock({ device: d }: Props<'deviceIntro'>) {
   )
 }
 
-/** Big numbers and specs stay hidden until someone has checked them against the manufacturer's sheet. */
 export function DeviceNumbersBlock({ device: d, ...b }: Props<'deviceNumbers'>) {
-  const numbers = d.specsVerified ? list(d.highlights).filter((h) => text(h.value) && text(h.label)) : []
+  const numbers = list(d.highlights).filter((h) => text(h.value) && text(h.label))
   if (numbers.length === 0) return null
   const heading = text(b.heading)
   return (
@@ -106,7 +105,7 @@ export function DeviceFeaturesBlock({ device: d, ...b }: Props<'deviceFeatures'>
 }
 
 export function DeviceSpecsBlock({ device: d, ...b }: Props<'deviceSpecs'>) {
-  const specs = d.specsVerified ? list(d.specs).filter((s) => text(s.label) && text(s.value)) : []
+  const specs = list(d.specs).filter((s) => text(s.label) && text(s.value))
   if (specs.length === 0) return null
   const heading = text(b.heading)
   return (
